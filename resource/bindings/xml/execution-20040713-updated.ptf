@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<execution date="1967-08-13" time="14:20:00">
+    <hardware>
+        <platform>TRIPLETS</platform>
+        <build>HDSDDS</build>
+    </hardware>
+    <testCentral>
+        <coreId>AAAAAA</coreId>
+        <cycle>String</cycle>
+        <plan>String</plan>
+    </testCentral>
+    <neededFiles>
+        <config>c:\config.cfg</config>
+        <testList>c:\list.txt</testList>
+    </neededFiles>
+    <testList>
+        <testCaseId>axa.dsdsd.sddsd2323</testCaseId>
+        <testCaseId>com.sum.TestCase002</testCaseId>
+        <testCaseId>xys.com.TCS</testCaseId>
+    </testList>
+</execution>
