@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<execution id="1089762256746" date="2004-07-13" time="20:44:16">
+    <hardware>
+        <platform>NEW TRIPLETS</platform>
+        <build>LIBVFFSOAP344</build>
+    </hardware>
+    <testCentralInfo>
+        <coreId>WMJ011</coreId>
+        <cycle>cyle_testcentral</cycle>
+        <plan>automatic tests</plan>
+    </testCentralInfo>
+    <neededFiles>
+        <config>c:/configuration.cfg</config>
+        <testList>c:/testList.list</testList>
+    </neededFiles>
+    <testList>
+        <testCaseId>tests.wdssd.ld.ddo.dg.di</testCaseId>
+        <testCaseId>tests.wv.login02</testCaseId>
+        <testCaseId>tests.wv.login03</testCaseId>
+        <testCaseId>tests.wv.poweroff01</testCaseId>
+    </testList>
+</execution>
