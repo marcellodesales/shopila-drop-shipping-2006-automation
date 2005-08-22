@@ -1,0 +1,3 @@
+1 - Copy 27 pages at a time
+2 - copy from excel to database
+3 - select SQL using to solve some problems
