@@ -1,0 +1,10 @@
+1 - SKU: Stock Keeping Unit. A common term for a unique numeric identifier, used most commonly in online business to refer to a specific product in inventory or in a catalog.
+
+2 - UPC: Universal Product Code is the bar code which is used for most point-of-sale purposes. It is a twelve digit (strictly numeric) bar code consisting of a number system character, a manufacturer’s code (the number system character and the manufacturer’s code are combined as a six or eight digit number which is assigned by the Uniform Code Council), a product code, and a check digit. 
+
+
+-----------------------------------------
+
+Database Storyboard
+
+Shopila Corporation sells electronic goods on the Internet through the use of suppliers inventory data. Each supplier has its own inventory data structure and that means each of them has its own view to the same kind of data. Each supplier has its inventory of products. Each product has the following list of attributes: SKU, UPC, title, quantity, description,  
