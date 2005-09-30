@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapping PUBLIC "-//EXOLAB/Castor Object Mapping DTD Version 1.0//EN" "http://castor.exolab.org/mapping.dtd">
+<mapping>
+<description>A mapping file for the Execution Wizard</description>
+
+<class name="com.motorola.tafplus.model.wizardfile.Platform">
+  <field name="type" type="string">
+    <bind-xml name="type" node="attribute"/>
+  </field>  
+  <field name="hardware" type="string"/>
+  <field name="build" type="string"/>	
+</class>
+
+<class name="com.motorola.tafplus.model.wizardfile.NeededFiles">
+	<field name="config" type="string"/>
+	<field name="testList" type="string"/>
+	<field name="jarTestCases" type="string"/>
+	<field name="mapFile" type="string"/>	
+</class>
+
+<class name="com.motorola.tafplus.model.wizardfile.ExecutionWizard">
+	<!-- Attributes
+		 We're using string instead of date on fields "date" and "time" due to type incompatibilities.
+		 TAF Plus will convert string to GregorianCalendar and vice-versa.
+	 -->
+  <field name="id" type="long">
+    <bind-xml name="id" node="attribute"/>
+  </field>  
+  <field name="date" type="string">
+    <bind-xml name="date" node="attribute"/>
+  </field>  
+  <field name="time" type="string">
+     <bind-xml name="time" node="attribute"/>
+  </field>  
+	<!-- Items -->
+  <field name="coreId" type="string"/>
+  <field name="platform" type="com.motorola.tafplus.model.wizardfile.Platform"/>
+  <field name="neededFiles" type="com.motorola.tafplus.model.wizardfile.NeededFiles"/>
+</class>
+
+</mapping>
+
