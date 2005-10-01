@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<supplier id="1128196086421" name="Petra">
+    <repository user="" password="">
+        <src>supplier-petra.csv</src>
+        <url>jdbc:odbc:supplier-petra</url>
+        <driver>sun.jdbc.odbc.JdbcOdbcDriver</driver>
+    </repository>
+    <bindings table-to="Supplier-petra">
+        <sqls>
+            <select>SELECT * FROM [supplier-petra.csv]</select>
+            <insert>INSERT INTO "Supplier-petra" VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)</insert>
+            <delete>DELETE FROM "Supplier-petra"</delete>
+        </sqls>
+        <columns>
+            <column position="3">
+                <name></name>
+                <type>FLOAT</type>
+            </column>
+            <column position="5">
+                <name></name>
+                <type>FLOAT</type>
+            </column>
+            <column position="4">
+                <name></name>
+                <type>INT</type>
+            </column>
+            <column position="8">
+                <name></name>
+                <type>FLOAT</type>
+            </column>
+            <column position="9">
+                <name></name>
+                <type>FLOAT</type>
+            </column>
+        </columns>
+    </bindings>
+</supplier>
