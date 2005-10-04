@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- edited with XMLSpy v2005 rel. 3 U (http://www.altova.com) by Marcello Sales (EMBRACE) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:complexType name="repositoryType">
+		<xs:sequence>
+			<xs:element name="src" type="xs:string"/>
+			<xs:element name="url" type="xs:string"/>
+			<xs:element name="driver" type="xs:string"/>
+		</xs:sequence>
+		<xs:attribute name="user" type="xs:string"/>
+		<xs:attribute name="password" type="xs:string"/>
+	</xs:complexType>
+	<xs:complexType name="columnType">
+		<xs:attribute name="position" type="xs:integer"/>
+		<xs:attribute name="type" type="xs:string"/>
+		<xs:attribute name="required" type="xs:boolean"/>
+	</xs:complexType>
+	<xs:complexType name="columnsType">
+		<xs:sequence>
+			<xs:element name="column" type="columnType" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="sqlsType">
+		<xs:sequence>
+			<xs:element name="select" type="xs:string"/>
+			<xs:element name="insert" type="xs:string"/>
+			<xs:element name="delete" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="bindingsType">
+		<xs:sequence>
+			<xs:element name="sqls" type="sqlsType"/>
+			<xs:element name="columns" type="columnsType"/>
+		</xs:sequence>
+		<xs:attribute name="table-to" type="xs:string"/>
+	</xs:complexType>
+	<xs:complexType name="shopilaSupplierType">
+		<xs:sequence>
+			<xs:element name="repository" type="repositoryType"/>
+			<xs:element name="bindings" type="bindingsType"/>
+		</xs:sequence>
+		<xs:attribute name="id" type="xs:string"/>
+		<xs:attribute name="name" type="xs:string"/>
+	</xs:complexType>
+	<xs:complexType name="suppliersType">
+		<xs:sequence>
+			<xs:element name="shopila-supplier" type="shopilaSupplierType" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="suppliers" type="suppliersType"/>
+</xs:schema>
