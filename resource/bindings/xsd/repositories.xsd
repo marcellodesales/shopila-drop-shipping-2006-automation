@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- edited with XMLSpy v2005 rel. 3 U (http://www.altova.com) by Marcello Sales (EMBRACE) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:complexType name="shopilaRepositoryType">
+		<xs:sequence>
+			<xs:element name="url" type="xs:string"/>
+			<xs:element name="driver" type="xs:string"/>
+			<xs:element name="usr" type="xs:string"/>
+			<xs:element name="pwd" type="xs:string"/>
+		</xs:sequence>
+		<xs:attribute name="id" type="xs:string"/>
+		<xs:attribute name="name" type="xs:string"/>
+	</xs:complexType>
+	<xs:complexType name="repositoriesType">
+		<xs:sequence>
+			<xs:element name="shopila-repository" type="shopilaRepositoryType" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="repositories" type="repositoriesType"/>
+</xs:schema>
