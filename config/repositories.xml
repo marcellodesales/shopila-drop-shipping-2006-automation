@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<repositories>
+    <shopila-repository id="1128206253656" name="ACCESS">
+        <url>jdbc:odbc:shopila-ebusiness</url>
+        <driver>sun.jdbc.odbc.JdbcOdbcDriver</driver>
+        <usr></usr>
+        <pwd></pwd>
+    </shopila-repository>
+    <shopila-repository id="11282062536561" name="MYSQL">
+        <url>jdbc:mysql:mysql.1and1.com</url>
+        <driver>org.mysql.server.Driver</driver>
+        <usr>shopila</usr>
+        <pwd>utn29oad</pwd>
+    </shopila-repository>
+    <shopila-repository id="11282062536564" name="POSTGRESQL">
+        <url>jdbc:pg:localhost</url>
+        <driver>org.postgresql.server.Driver</driver>
+        <usr>shopila</usr>
+        <pwd>utn29oad</pwd>
+    </shopila-repository>
+</repositories>
