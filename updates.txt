@@ -1,0 +1,5 @@
+1 - position determines that the column is required
+2 - create a search mechanism over the columns to deternim which ones are required and in what position
+3 - Update the formulas on the database in order to be easier
+4 - determin from each supplier what is really necessary or not.
+5 - update the formulas on the database...
