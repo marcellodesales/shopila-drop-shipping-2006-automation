@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2005 rel. 3 U (http://www.altova.com) by Marcello Sales (EMBRACE) -->
+<suppliers>
+ 	<shopila-supplier id="1128351872468" name="D and H">
+		<repository user="" password="">
+			<src>supplier-dandh.csv</src>
+			<url>jdbc:odbc:supplier-dandh</url>
+			<driver>sun.jdbc.odbc.JdbcOdbcDriver</driver>
+		</repository>
+		<bindings table-to="SHOPILA_SUPPLIERS_DATA_PRODUCTS_DANDH">
+			<sqls>
+				<select>SELECT * FROM [supplier-dandh.csv]</select>
+				<insert>INSERT INTO "SHOPILA_SUPPLIERS_DATA_PRODUCTS_DANDH" VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)</insert>
+				<delete>DELETE FROM "SHOPILA_SUPPLIERS_DATA_PRODUCTS_DANDH"</delete>
+			</sqls>
+			<columns>
+				<column position="1" type="STRING"/>
+				<column position="2" type="STRING"/>
+				<column position="3" type="STRING"/>
+				<column position="4" type="INT"/>		
+				<column position="6" type="STRING"/>					
+				<column position="9" type="FLOAT"/>
+				<column position="10" type="STRING"/>
+				<column position="11" type="STRING"/>				
+				<column position="12" type="STRING"/>
+				<column position="13" type="STRING"/>
+				<column position="14" type="STRING"/>
+				<column position="15" type="FLOAT"/>
+				<column position="18" type="STRING"/>
+			</columns>
+		</bindings>
+	</shopila-supplier>	
+
+<!--	<shopila-supplier id="1128351872468" name="DBL Inventory">
+		<repository user="" password="">
+			<src>supplier-dbl.csv</src>
+			<url>jdbc:odbc:supplier-dbl</url>
+			<driver>sun.jdbc.odbc.JdbcOdbcDriver</driver>
+		</repository>
+		<bindings table-to="SHOPILA_SUPPLIERS_DATA_INVENTORY_DBL">
+			<sqls>
+				<select>SELECT * FROM [supplier-dbl.csv]</select>
+				<insert>INSERT INTO "SHOPILA_SUPPLIERS_DATA_INVENTORY_DBL" VALUES (?,?,?)</insert>
+				<delete>DELETE FROM "SHOPILA_SUPPLIERS_DATA_INVENTORY_DBL"</delete>
+			</sqls>
+			<columns>
+				<column position="1" type="STRING"/>
+				<column position="2" type="FLOAT"/>
+				<column position="4" type="INT"/>
+			</columns>
+		</bindings>
+	</shopila-supplier>
+
+	<shopila-supplier id="1128351872463" name="DBL Descriptions">
+		<repository user="" password="">
+			<src>supplier-desc-dbl.csv</src>
+			<url>jdbc:odbc:supplier-dbl</url>
+			<driver>sun.jdbc.odbc.JdbcOdbcDriver</driver>
+		</repository>
+		<bindings table-to="SHOPILA_SUPPLIERS_DATA_PRODUCTS_DBL">
+			<sqls>
+				<select>SELECT * FROM [supplier-desc-dbl.csv]</select>
+				<insert>INSERT INTO "SHOPILA_SUPPLIERS_DATA_PRODUCTS_DBL" VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)</insert>
+				<delete>DELETE FROM "SHOPILA_SUPPLIERS_DATA_PRODUCTS_DBL"</delete>
+			</sqls>
+			<columns>
+				<column position="1" type="STRING"/>
+				<column position="7" type="STRING"/>
+				<column position="8" type="STRING"/>
+				<column position="9" type="STRING"/>
+				<column position="10" type="STRING"/>
+				<column position="11" type="STRING"/>
+				<column position="12" type="STRING"/>
+				<column position="13" type="STRING"/>
+				<column position="14" type="STRING"/>
+				<column position="15" type="STRING"/>
+				<column position="16" type="STRING"/>
+				<column position="17" type="FLOAT"/>
+				<column position="18" type="FLOAT"/>
+				<column position="19" type="FLOAT"/>
+				<column position="20" type="FLOAT"/>				
+			</columns>
+		</bindings>
+	</shopila-supplier>
+
+	<shopila-supplier id="1128351872424" name="PETRA">
+		<repository user="" password="">
+			<src>supplier-petra.csv</src>
+			<url>jdbc:odbc:supplier-petra</url>
+			<driver>sun.jdbc.odbc.JdbcOdbcDriver</driver>
+		</repository>
+		<bindings table-to="SHOPILA_SUPPLIERS_DATA_PRODUCTS_PETRA">
+			<sqls>
+				<select>SELECT * FROM [Sheet1$]</select>
+				<insert>INSERT INTO "SHOPILA_SUPPLIERS_DATA_PRODUCTS_PETRA" VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)</insert>
+				<delete>DELETE FROM "SHOPILA_SUPPLIERS_DATA_PRODUCTS_PETRA"</delete>
+			</sqls>
+			<columns>
+				<column position="1" type="STRING"/>
+				<column position="2" type="STRING"/>
+				<column position="4" type="INT"/>
+				<column position="5" type="FLOAT"/>				
+				<column position="6" type="STRING"/>		
+				<column position="7" type="FLOAT"/>						
+				<column position="8" type="STRING"/>					
+				<column position="9" type="STRING"/>
+				<column position="10" type="STRING"/>
+				<column position="11" type="STRING"/>
+				<column position="12" type="STRING"/>
+				<column position="13" type="STRING"/>
+				<column position="15" type="STRING"/>
+				<column position="16" type="FLOAT"/>	
+				<column position="17" type="FLOAT"/>	
+				<column position="18" type="FLOAT"/>					
+			</columns>
+		</bindings>
+	</shopila-supplier>	
+	
+	<shopila-supplier id="1128351832424" name="ROTHMAN">
+		<repository user="" password="">
+			<src>supplier-rothman.xls</src>
+			<url>jdbc:odbc:supplier-rothman</url>
+			<driver>sun.jdbc.odbc.JdbcOdbcDriver</driver>
+		</repository>
+		<bindings table-to="SHOPILA_SUPPLIERS_DATA_PRODUCTS_ROTHMAN">
+			<sqls>
+				<select>SELECT * FROM [Sheet1$]</select>
+				<insert>INSERT INTO "SHOPILA_SUPPLIERS_DATA_PRODUCTS_ROTHMAN" VALUES (?,?,?,?,?,?,?,?,?,?,?)</insert>
+				<delete>DELETE FROM "SHOPILA_SUPPLIERS_DATA_PRODUCTS_ROTHMAN"</delete>
+			</sqls>
+			<columns>
+				<column position="1" type="STRING"/>
+				<column position="2" type="STRING"/>
+				<column position="3" type="INT"/>
+				<column position="7" type="FLOAT"/>
+				<column position="8" type="FLOAT"/>
+				<column position="11" type="STRING"/>
+				<column position="13" type="STRING"/>
+				<column position="23" type="FLOAT"/>
+				<column position="24" type="FLOAT"/>
+				<column position="25" type="FLOAT"/>
+				<column position="26" type="STRING"/>
+			</columns>
+		</bindings>
+	</shopila-supplier>
+	
+	<shopila-supplier id="1128353372468" name="TBALL">
+		<repository user="" password="">
+			<src>supplier-tball.xls</src>
+			<url>jdbc:odbc:supplier-tball</url>
+			<driver>sun.jdbc.odbc.JdbcOdbcDriver</driver>
+		</repository>
+		<bindings table-to="SHOPILA_SUPPLIERS_DATA_PRODUCTS_TBALL">
+			<sqls>
+				<select>SELECT * FROM [TballDesc$]</select>
+				<insert>INSERT INTO "SHOPILA_SUPPLIERS_DATA_PRODUCTS_TBALL" VALUES (?,?,?,?,?,?,?,?,?,?)</insert>
+				<delete>DELETE FROM "SHOPILA_SUPPLIERS_DATA_PRODUCTS_TBALL"</delete>
+			</sqls>
+			<columns>
+				<column position="1" type="STRING"/>
+				<column position="2" type="STRING"/>
+				<column position="3" type="INT"/>
+				<column position="4" type="FLOAT"/>
+				<column position="5" type="FLOAT"/>
+				<column position="8" type="STRING"/>
+				<column position="9" type="STRING"/>
+				<column position="11" type="STRING"/>
+				<column position="12" type="STRING"/>
+				<column position="13" type="STRING"/>
+			</columns>
+		</bindings>
+	</shopila-supplier>
+
+	<shopila-supplier id="1128333272468" name="TBall Duplication">
+		<repository user="" password="">
+			<src>supplier-tball.xls</src>
+			<url>jdbc:odbc:supplier-tball-duplication</url>
+			<driver>sun.jdbc.odbc.JdbcOdbcDriver</driver>
+		</repository>
+		<bindings table-to="TballDesc">
+			<sqls>
+				<select>SELECT * FROM [Sheet1$]</select>
+				<insert>INSERT INTO "TballDesc" VALUES (?,?,?,?,?,?,?,?,?,?,?,?)</insert>
+				<delete>DELETE FROM "TballDesc"</delete>
+			</sqls>
+			<columns>
+				<column position="1" type="STRING"/>
+				<column position="2" type="STRING"/>
+				<column position="3" type="FLOAT"/>
+				<column position="4" type="FLOAT"/>
+				<column position="5" type="INT"/>
+				<column position="6" type="STRING"/>
+				<column position="7" type="STRING"/>
+				<column position="8" type="STRING"/>
+				<column position="9" type="STRING"/>
+				<column position="10" type="STRING"/>
+				<column position="11" type="STRING"/>
+				<column position="12" type="STRING"/>
+			</columns>
+		</bindings>	
+	</shopila-supplier>		
+-->
+</suppliers>
