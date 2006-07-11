@@ -1,0 +1,163 @@
+#
+# An unexpected error has been detected by HotSpot Virtual Machine:
+#
+#  EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x7c901010, pid=1920, tid=1752
+#
+# Java VM: Java HotSpot(TM) Client VM (1.5.0_05-b05 mixed mode)
+# Problematic frame:
+# C  [ntdll.dll+0x1010]
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00823330):  JavaThread "main" [_thread_in_native, id=1752]
+
+siginfo: ExceptionCode=0xc0000005, reading address 0x00000018
+
+Registers:
+EAX=0x00000004, EBX=0x5b5290b8, ECX=0x7ffdf000, EDX=0x00000004
+ESP=0x0006f81c, EBP=0x0006f834, ESI=0x00000000, EDI=0x03891590
+EIP=0x7c901010, EFLAGS=0x00010246
+
+Top of Stack: (sp=0x0006f81c)
+0x0006f81c:   74355a16 00000004 038915b4 7432139f
+0x0006f82c:   038915b4 03891590 0006f844 74322c5d
+0x0006f83c:   038915b4 008233ec 0006f858 74325fa0
+0x0006f84c:   03891590 74350000 003b0000 0006f874
+0x0006f85c:   7432740e 03891590 0006f894 00000003
+0x0006f86c:   0086bbb0 008233ec 0006f88c 6d3e11da
+0x0006f87c:   03891590 0006f894 00823330 5b5290b8
+0x0006f88c:   0006f8c4 00bd826f 00000000 0006f8e0 
+
+Instructions: (pc=0x7c901010)
+0x7c901000:   90 90 90 90 90 64 8b 0d 18 00 00 00 8b 54 24 04
+0x7c901010:   83 7a 14 00 75 4f f0 ff 42 04 75 19 8b 41 24 89 
+
+
+Stack: [0x00030000,0x00070000),  sp=0x0006f81c,  free space=254k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  [ntdll.dll+0x1010]
+C  [ODBC32.dll+0x2c5d]
+C  [ODBC32.dll+0x5fa0]
+C  [ODBC32.dll+0x740e]
+C  [JdbcOdbc.dll+0x11da]
+j  sun.jdbc.odbc.JdbcOdbc.allocStmt(J[B)J+0
+j  sun.jdbc.odbc.JdbcOdbc.SQLAllocStmt(J)J+47
+j  sun.jdbc.odbc.JdbcOdbcConnection.prepareCall(Ljava/lang/String;II)Ljava/sql/CallableStatement;+55
+j  sun.jdbc.odbc.JdbcOdbcConnection.prepareCall(Ljava/lang/String;)Ljava/sql/CallableStatement;+8
+j  com.shopila.global.dbconnectivity.DatabaseLayer.storedProcedure(Ljava/lang/String;)Ljava/sql/ResultSet;+25
+j  com.shopila.ebusiness.model.marketplaceautomation.GenerateUploadFiles.generateAmazonFile(Ljava/lang/String;)V+10
+j  com.shopila.ebusiness.controller.automation.ShopilaToMarketplacesController.generateAmazonFeed()V+7
+j  com.shopila.ebusiness.model.ShopilaFacade.generateShopilaFeedFiles(Lcom/shopila/ebusiness/model/ShopilaFacade$ShopilaFeeds;)V+29
+j  com.shopila.ebusiness.model.ShopilaFacade.main([Ljava/lang/String;)V+25
+v  ~StubRoutines::call_stub
+V  [jvm.dll+0x8295c]
+V  [jvm.dll+0xd752e]
+V  [jvm.dll+0x8282d]
+V  [jvm.dll+0x898ac]
+C  [javaw.exe+0x14c0]
+C  [javaw.exe+0x313d]
+C  [kernel32.dll+0x16d4f]
+
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+j  sun.jdbc.odbc.JdbcOdbc.allocStmt(J[B)J+0
+j  sun.jdbc.odbc.JdbcOdbc.SQLAllocStmt(J)J+47
+j  sun.jdbc.odbc.JdbcOdbcConnection.prepareCall(Ljava/lang/String;II)Ljava/sql/CallableStatement;+55
+j  sun.jdbc.odbc.JdbcOdbcConnection.prepareCall(Ljava/lang/String;)Ljava/sql/CallableStatement;+8
+j  com.shopila.global.dbconnectivity.DatabaseLayer.storedProcedure(Ljava/lang/String;)Ljava/sql/ResultSet;+25
+j  com.shopila.ebusiness.model.marketplaceautomation.GenerateUploadFiles.generateAmazonFile(Ljava/lang/String;)V+10
+j  com.shopila.ebusiness.controller.automation.ShopilaToMarketplacesController.generateAmazonFeed()V+7
+j  com.shopila.ebusiness.model.ShopilaFacade.generateShopilaFeedFiles(Lcom/shopila/ebusiness/model/ShopilaFacade$ShopilaFeeds;)V+29
+j  com.shopila.ebusiness.model.ShopilaFacade.main([Ljava/lang/String;)V+25
+v  ~StubRoutines::call_stub
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+  0x00831a70 JavaThread "Low Memory Detector" daemon [_thread_blocked, id=3912]
+  0x00830e70 JavaThread "CompilerThread0" daemon [_thread_blocked, id=1132]
+  0x0082fb60 JavaThread "Signal Dispatcher" daemon [_thread_blocked, id=2056]
+  0x0082ee80 JavaThread "Finalizer" daemon [_thread_blocked, id=2508]
+  0x0082dcd0 JavaThread "Reference Handler" daemon [_thread_blocked, id=1960]
+=>0x00823330 JavaThread "main" [_thread_in_native, id=1752]
+
+Other Threads:
+  0x0082cf50 VMThread [id=2840]
+  0x00832580 WatcherThread [id=1916]
+
+VM state:not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap
+ def new generation   total 5120K, used 770K [0x10010000, 0x10590000, 0x15c50000)
+  eden space 4608K,  16% used [0x10010000, 0x100d03a8, 0x10490000)
+  from space 512K,   0% used [0x10490000, 0x10490578, 0x10510000)
+  to   space 512K,   0% used [0x10510000, 0x10510000, 0x10590000)
+ tenured generation   total 67432K, used 47183K [0x15c50000, 0x19e2a000, 0x5b010000)
+   the space 67432K,  69% used [0x15c50000, 0x18a63fd8, 0x18a64000, 0x19e2a000)
+ compacting perm gen  total 8192K, used 5714K [0x5b010000, 0x5b810000, 0x5f010000)
+   the space 8192K,  69% used [0x5b010000, 0x5b5a4aa0, 0x5b5a4c00, 0x5b810000)
+No shared spaces configured.
+
+Dynamic libraries:
+0x00400000 - 0x0040c000 	C:\Program Files\Java\jdk1.5.0_05\bin\javaw.exe
+0x7c900000 - 0x7c9b0000 	C:\WINDOWS\system32\ntdll.dll
+0x7c800000 - 0x7c8f4000 	C:\WINDOWS\system32\kernel32.dll
+0x77dd0000 - 0x77e6b000 	C:\WINDOWS\system32\ADVAPI32.dll
+0x77e70000 - 0x77f01000 	C:\WINDOWS\system32\RPCRT4.dll
+0x77d40000 - 0x77dd0000 	C:\WINDOWS\system32\USER32.dll
+0x77f10000 - 0x77f57000 	C:\WINDOWS\system32\GDI32.dll
+0x77c10000 - 0x77c68000 	C:\WINDOWS\system32\MSVCRT.dll
+0x76390000 - 0x763ad000 	C:\WINDOWS\system32\IMM32.DLL
+0x629c0000 - 0x629c9000 	C:\WINDOWS\system32\LPK.DLL
+0x74d90000 - 0x74dfb000 	C:\WINDOWS\system32\USP10.dll
+0x10000000 - 0x1000d000 	C:\WINDOWS\system32\OCMAPIHK.DLL
+0x6d6b0000 - 0x6d83c000 	C:\Program Files\Java\jdk1.5.0_05\jre\bin\client\jvm.dll
+0x76b40000 - 0x76b6d000 	C:\WINDOWS\system32\WINMM.dll
+0x6d2f0000 - 0x6d2f8000 	C:\Program Files\Java\jdk1.5.0_05\jre\bin\hpi.dll
+0x76bf0000 - 0x76bfb000 	C:\WINDOWS\system32\PSAPI.DLL
+0x6d680000 - 0x6d68c000 	C:\Program Files\Java\jdk1.5.0_05\jre\bin\verify.dll
+0x6d370000 - 0x6d38d000 	C:\Program Files\Java\jdk1.5.0_05\jre\bin\java.dll
+0x6d6a0000 - 0x6d6af000 	C:\Program Files\Java\jdk1.5.0_05\jre\bin\zip.dll
+0x6d3e0000 - 0x6d3ed000 	C:\Program Files\Java\jdk1.5.0_05\jre\bin\JdbcOdbc.dll
+0x74320000 - 0x7435d000 	C:\WINDOWS\system32\ODBC32.dll
+0x037d0000 - 0x03867000 	C:\WINDOWS\system32\COMCTL32.dll
+0x7c9c0000 - 0x7d1d5000 	C:\WINDOWS\system32\SHELL32.dll
+0x77f60000 - 0x77fd6000 	C:\WINDOWS\system32\SHLWAPI.dll
+0x763b0000 - 0x763f9000 	C:\WINDOWS\system32\comdlg32.dll
+0x773d0000 - 0x774d2000 	C:\WINDOWS\WinSxS\x86_Microsoft.Windows.Common-Controls_6595b64144ccf1df_6.0.2600.2180_x-ww_a84f1ff9\comctl32.dll
+0x039d0000 - 0x039e7000 	C:\WINDOWS\system32\odbcint.dll
+0x774e0000 - 0x7761d000 	C:\WINDOWS\system32\ole32.dll
+0x77120000 - 0x771ac000 	C:\WINDOWS\system32\OLEAUT32.dll
+0x77fe0000 - 0x77ff1000 	C:\WINDOWS\system32\Secur32.dll
+0x76fd0000 - 0x7704f000 	C:\WINDOWS\system32\CLBCATQ.DLL
+0x77050000 - 0x77115000 	C:\WINDOWS\system32\COMRes.dll
+0x77c00000 - 0x77c08000 	C:\WINDOWS\system32\VERSION.dll
+0x0f9a0000 - 0x0f9ab000 	C:\WINDOWS\system32\VBAJET32.DLL
+0x08cd0000 - 0x08d08000 	C:\WINDOWS\system32\uxtheme.dll
+
+VM Arguments:
+jvm_args: -Xms10m -Xmx1200m
+java_command: com.shopila.ebusiness.model.ShopilaFacade
+
+Environment Variables:
+JAVA_HOME=C:\Program Files\Java\jdk1.5.0_05
+CLASSPATH=C:\Program Files\PostgreSQL\8.0\jdbc\postgresql-8.0-311.jdbc3.jar;v:\lib\pljava\deploy.jar;v:\lib\pljava\pljava.jar;v:\lib\pljava\examples.jar
+PATH=C:\Program Files\Java\jdk1.5.0_05\jre\lib\386;C:\Program Files\Java\jdk1.5.0_05\jre\bin\client;C:\Program Files\Java\jdk1.5.0_05\jre\bin;C:\Program Files\Apache Group\Apache2\modules\php5;C:\Program Files\Apache Group\Apache2\modules\php5\ext;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\Program Files\Intel\DMIX;C:\Program Files\ATI Technologies\ATI Control Panel\;S:\Testing\web\build\bin;C:\Program Files\Common Files\Ulead Systems\MPEG;C:\Program Files\Subversion\bin;C:\Program Files\Common Files\Roxio Shared\DLLShared\;C:\Program Files\SSH Communications Security\SSH Secure Shell
+USERNAME=Marcello
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=x86 Family 15 Model 4 Stepping 4, GenuineIntel
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS: Windows XP Build 2600 Service Pack 2
+
+CPU:total 2 family 15, cmov, cx8, fxsr, mmx, sse, sse2, ht
+
+Memory: 4k page, physical 2095196k(1182444k free), swap 4194303k(4194303k free)
+
+vm_info: Java HotSpot(TM) Client VM (1.5.0_05-b05) for windows-x86, built on Aug 26 2005 15:36:02 by "java_re" with MS VC++ 6.0
+
