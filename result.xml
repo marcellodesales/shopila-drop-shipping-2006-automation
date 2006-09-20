@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuite errors="1" failures="0" name="com.ebusiness.tests.AllTests" tests="1" time="0.0">
+  <properties>
+    <property name="java.runtime.name" value="Java(TM) 2 Runtime Environment, Standard Edition"></property>
+    <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk1.5.0_05\jre\bin"></property>
+    <property name="java.vm.version" value="1.5.0_05-b05"></property>
+    <property name="ant.library.dir" value="v:\javaIDE\eclipse-wtp\eclipse\plugins\org.apache.ant_1.6.5\lib"></property>
+    <property name="ant.version" value="Apache Ant version 1.6.5 compiled on June 2 2005"></property>
+    <property name="ant.java.version" value="1.5"></property>
+    <property name="java.vm.vendor" value="Sun Microsystems Inc."></property>
+    <property name="java.vendor.url" value="http://java.sun.com/"></property>
+    <property name="path.separator" value=";"></property>
+    <property name="dist" value="V:\projects\process-automation\dist"></property>
+    <property name="java.vm.name" value="Java HotSpot(TM) Client VM"></property>
+    <property name="file.encoding.pkg" value="sun.io"></property>
+    <property name="user.country" value="US"></property>
+    <property name="sun.os.patch.level" value="Service Pack 2"></property>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"></property>
+    <property name="user.dir" value="V:\projects\process-automation"></property>
+    <property name="lib" value="v:/lib/"></property>
+    <property name="java.runtime.version" value="1.5.0_05-b05"></property>
+    <property name="java.awt.graphicsenv" value="sun.awt.Win32GraphicsEnvironment"></property>
+    <property name="basedir" value="V:\projects\process-automation"></property>
+    <property name="java.endorsed.dirs" value="C:\Program Files\Java\jdk1.5.0_05\jre\lib\endorsed"></property>
+    <property name="os.arch" value="x86"></property>
+    <property name="java.io.tmpdir" value="C:\DOCUME~1\Marcello\LOCALS~1\Temp\"></property>
+    <property name="line.separator" value="
+"></property>
+    <property name="java.vm.specification.vendor" value="Sun Microsystems Inc."></property>
+    <property name="user.variant" value=""></property>
+    <property name="os.name" value="Windows XP"></property>
+    <property name="ant.home" value="v:\javaIDE\eclipse-wtp\eclipse\plugins\org.apache.ant_1.6.5"></property>
+    <property name="ant.project.name" value="Process Automation"></property>
+    <property name="sun.jnu.encoding" value="Cp1252"></property>
+    <property name="java.library.path" value="C:\Program Files\Java\jdk1.5.0_05\jre\bin;.;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\Java\jdk1.5.0_05\jre\lib\386;C:\Program Files\Java\jdk1.5.0_05\jre\bin\client;C:\Program Files\Java\jdk1.5.0_05\jre\bin;C:\Program Files\Apache Group\Apache2\modules\php5;C:\Program Files\Apache Group\Apache2\modules\php5\ext;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\Program Files\Intel\DMIX;C:\Program Files\ATI Technologies\ATI Control Panel\;S:\Testing\web\build\bin;C:\Program Files\Common Files\Ulead Systems\MPEG;C:\Program Files\Subversion\bin;C:\Program Files\Common Files\Roxio Shared\DLLShared\;C:\Program Files\SSH Communications Security\SSH Secure Shell;v:\javaIDE\eclipse-wtp\eclipse\configuration\org.eclipse.osgi\bundles\179\1\.cp"></property>
+    <property name="src" value="V:\projects\process-automation\src"></property>
+    <property name="java.specification.name" value="Java Platform API Specification"></property>
+    <property name="java.class.version" value="49.0"></property>
+    <property name="sun.management.compiler" value="HotSpot Client Compiler"></property>
+    <property name="os.version" value="5.1"></property>
+    <property name="ant.file" value="V:\projects\process-automation\build.xml"></property>
+    <property name="user.home" value="C:\Documents and Settings\Marcello"></property>
+    <property name="user.timezone" value=""></property>
+    <property name="java.awt.printerjob" value="sun.awt.windows.WPrinterJob"></property>
+    <property name="java.specification.version" value="1.5"></property>
+    <property name="file.encoding" value="Cp1252"></property>
+    <property name="java.class.path" value="C:\development\lib\ant-jars\antelope_app.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-antlr.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-apache-bcel.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-apache-bsf.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-apache-log4j.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-apache-oro.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-apache-regexp.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-apache-resolver.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-commons-logging.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-commons-net.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-icontract.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-jai.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-javamail.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-jdepend.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-jmf.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-jsch.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-junit.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-launcher.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-netrexx.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-nodeps.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-starteam.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-stylebook.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-swing.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-trax.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-vaj.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-weblogic.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-xalan1.jar;V:\javaIDE\eclipse\plugins\org.apache.ant_1.6.5\lib\ant-xslp.jar;V:\javaIDE\eclipse\plugins\org.junit_3.8.1\junit.jar;V:\lib\ant-jars\antelope_app.jar;V:\lib\ant-jars\commons-net-1.4.0.jar;V:\lib\ant-jars\jakarta-oro-2.0.8.jar;V:\javaIDE\eclipse-wtp\eclipse\configuration\org.eclipse.osgi\bundles\10\1\.cp\lib\remoteAnt.jar;C:\Program Files\Java\jdk1.5.0_05\lib\tools.jar;V:\javaIDE\eclipse-wtp\eclipse\plugins\org.eclipse.swt.win32.win32.x86_3.1.1.jar"></property>
+    <property name="user.name" value="Marcello"></property>
+    <property name="java.vm.specification.version" value="1.0"></property>
+    <property name="java.home" value="C:\Program Files\Java\jdk1.5.0_05\jre"></property>
+    <property name="sun.arch.data.model" value="32"></property>
+    <property name="java.specification.vendor" value="Sun Microsystems Inc."></property>
+    <property name="user.language" value="en"></property>
+    <property name="build" value="V:\projects\process-automation\bin"></property>
+    <property name="awt.toolkit" value="sun.awt.windows.WToolkit"></property>
+    <property name="java.vm.info" value="mixed mode, sharing"></property>
+    <property name="data-access-dir" value="P:\supplier-access-data"></property>
+    <property name="java.version" value="1.5.0_05"></property>
+    <property name="java.ext.dirs" value="C:\Program Files\Java\jdk1.5.0_05\jre\lib\ext"></property>
+    <property name="sun.boot.class.path" value="C:\Program Files\Java\jdk1.5.0_05\jre\lib\rt.jar;C:\Program Files\Java\jdk1.5.0_05\jre\lib\i18n.jar;C:\Program Files\Java\jdk1.5.0_05\jre\lib\sunrsasign.jar;C:\Program Files\Java\jdk1.5.0_05\jre\lib\jsse.jar;C:\Program Files\Java\jdk1.5.0_05\jre\lib\jce.jar;C:\Program Files\Java\jdk1.5.0_05\jre\lib\charsets.jar;C:\Program Files\Java\jdk1.5.0_05\jre\classes"></property>
+    <property name="java.vendor" value="Sun Microsystems Inc."></property>
+    <property name="file.separator" value="\"></property>
+    <property name="ant.file.Process Automation" value="V:\projects\process-automation\build.xml"></property>
+    <property name="java.vendor.url.bug" value="http://java.sun.com/cgi-bin/bugreport.cgi"></property>
+    <property name="sun.cpu.endian" value="little"></property>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"></property>
+    <property name="sun.desktop" value="windows"></property>
+    <property name="data-backup-dir" value="K:\process"></property>
+    <property name="sun.cpu.isalist" value=""></property>
+  </properties>
+  <error message="com.ebusiness.tests.AllTests" type="java.lang.ClassNotFoundException">java.lang.ClassNotFoundException: com.ebusiness.tests.AllTests
+	at java.net.URLClassLoader$1.run(URLClassLoader.java:200)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at java.net.URLClassLoader.findClass(URLClassLoader.java:188)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:306)
+	at sun.misc.Launcher$AppClassLoader.loadClass(Launcher.java:268)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:251)
+	at java.lang.ClassLoader.loadClassInternal(ClassLoader.java:319)
+	at java.lang.Class.forName0(Native Method)
+	at java.lang.Class.forName(Class.java:164)
+	at org.eclipse.ant.internal.ui.antsupport.EclipseDefaultExecutor.executeTargets(EclipseDefaultExecutor.java:32)
+	at org.eclipse.ant.internal.ui.antsupport.InternalAntRunner.run(InternalAntRunner.java:423)
+	at org.eclipse.ant.internal.ui.antsupport.InternalAntRunner.main(InternalAntRunner.java:137)
+</error>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
