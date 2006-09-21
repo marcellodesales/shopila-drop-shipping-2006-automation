@@ -1,0 +1,306 @@
+<project name="Process Automation" default="suppliers-data-download" basedir=".">
+  <description>
+       Building the process automation
+  </description>
+
+	<!-- set global properties for this build -->
+  	<property name="src" location="src"/>
+  	<property name="build" location="bin"/>
+  	<property name="dist"  location="dist"/>
+	<property name="lib" value="v:/lib/" />
+	
+	<taskdef name="post" classname="ise.antelope.tasks.PostTask"/>
+	  	
+  <property name="data-access-dir" location="P:\supplier-access-data"/>
+  <property name="data-backup-dir" location="K:\process"/>
+	
+  <target name="init" description="Initializing automation process...">
+	 
+    <tstamp>
+      <format property="monthYearDirectory" pattern="yyyy-MM" locale="en"/>
+    </tstamp>
+  	
+  </target>
+	
+	<target name="process-dandh" depends="init" description="Process DandH supplier">
+	  	<echo message="D and H..." />
+	  	<property name="supplier_nm" value="dandh"/>
+	  	<property name="supplier_bkp" value="${data-backup-dir}\${supplier_nm}"/>	
+		<property name="supplier_reg" value="${data-access-dir}\${supplier_nm}"/>		
+	  	<property name="supplier_zip" value="${supplier_bkp}\${monthYearDirectory}\backup-${supplier_nm}-csvs.zip"/>
+			
+		<mkdir dir="${supplier_bkp}\${monthYearDirectory}"/>
+	  	<mkdir dir="${supplier_bkp}\temp"/>  		
+	  	<move todir="${supplier_bkp}\temp">
+	    	<fileset dir="${supplier_reg}">
+	        	<include name="*.csv"/>
+	      	</fileset>
+	    </move>  	
+	    <zip destfile="${supplier_zip}" update="true">
+	    	<zipfileset dir="${supplier_bkp}\temp" prefix="${DSTAMP}"/>
+	    </zip>
+	  	<delete dir="${supplier_bkp}\temp"/> 	
+	  	
+	  	<get src="http://www.inventorysource.com/customfiles/32113/custom_dh.csv" dest="${supplier_reg}\supplier-dandh-${DSTAMP}.csv"
+	  	    usetimestamp="true"
+	  		verbose="true"
+	  		/>  
+	</target>
+	
+	<target name="process-dbl" depends="init" description="Process DBL supplier">
+		<echo message="DBL Inventory..."/>
+
+	  	<property name="supplier_nm_dbl" value="dbl"/>
+	  	<property name="supplier_bkp_dbl" value="${data-backup-dir}\${supplier_nm_dbl}"/>	
+		<property name="supplier_reg_dbl" value="${data-access-dir}\${supplier_nm_dbl}"/>		
+	  	<property name="supplier_zip_dbl" value="${supplier_bkp_dbl}\${monthYearDirectory}\backup-${supplier_nm_dbl}-csvs.zip"/>
+			
+		<mkdir dir="${supplier_bkp_dbl}\${monthYearDirectory}"/>	
+	  	<mkdir dir="${supplier_bkp_dbl}\temp"/>  		
+	  	<move todir="${supplier_bkp_dbl}\temp">
+	    	<fileset dir="${supplier_reg_dbl}">
+		        <include name="*.csv"/>  	
+		        <include name="*.txt"/>  	    
+	      	</fileset>
+	    </move>  	
+	    <zip destfile="${supplier_zip_dbl}" update="true">
+	    	<zipfileset dir="${supplier_bkp_dbl}\temp" prefix="${DSTAMP}"/>
+	    </zip>		
+	  	<delete dir="${supplier_bkp_dbl}\temp"/> 		
+	
+	  	<get src="http://opw.dblsupport.com/ecom/dbl_inventory.asp?custid=90114629&amp;pwd=846477J" 
+	  		dest="${supplier_reg_dbl}\supplier-${supplier_nm_dbl}-${DSTAMP}.csv"
+	  		verbose="true"
+	  	    usetimestamp="true"		
+	  		/>  	
+	  	<get src="http://www.dblsupport.com/inv_feed/dbl_all.txt?custid=90114629&amp;pwd=846477J" 
+	  		dest="${supplier_reg}\supplier-desc-${supplier_nm_dbl}-${DSTAMP}.txt"
+	  		verbose="true"
+	  	    usetimestamp="true"		
+	  		/>
+	</target>
+	
+	<target name="process-petra" depends="init" description="Process Petra Supplier">
+		<echo message="Petra..."/>
+		
+	  	<property name="supplier_nm_petra" value="petra"/>
+	  	<property name="supplier_bkp_petra" value="${data-backup-dir}\${supplier_nm_petra}"/>	
+		<property name="supplier_reg_petra" value="${data-access-dir}\${supplier_nm_petra}"/>		
+	  	<property name="supplier_zip_petra" value="${supplier_bkp_petra}\${monthYearDirectory}\backup-${supplier_nm_petra}-csvs.zip"/>
+			
+		<mkdir dir="${supplier_bkp_petra}\${monthYearDirectory}"/>
+	    <zip destfile="${supplier_zip_petra}" update="true">
+	    	<zipfileset dir="${supplier_reg_petra}" includes="*.csv" prefix="${DSTAMP}"/>
+	    </zip>
+	  	<delete> 
+	  		<fileset dir="${supplier_reg_petra}" includes="*.csv"/>
+	  	</delete>
+	  		
+		<get src="http://www.petra.com/prodlist.csv" 
+	  		dest="${supplier_reg_petra}\supplier-${supplier_nm_petra}-${DSTAMP}.csv"
+	  		verbose="true"
+	  	    usetimestamp="true"
+	  		username="petra"
+	  		password="football"
+	  		/>		
+	</target>
+	
+	<target name="process-rothman" depends="init" description="Process Rothman Supplier">
+	  	<echo message="Rothman..."/>
+		
+	  	<property name="supplier_nm_rothman" value="rothman"/>
+	  	<property name="supplier_bkp_rothman" value="${data-backup-dir}\${supplier_nm_rothman}"/>	
+		<property name="supplier_reg_rothman" value="${data-access-dir}\${supplier_nm_rothman}"/>		
+	  	<property name="supplier_zip_rothman" value="${supplier_bkp_rothman}\${monthYearDirectory}\backup-${supplier_nm_rothman}-csvs.zip"/>
+				
+		<mkdir dir="${supplier_bkp_rothman}\${monthYearDirectory}"/>
+	  	<mkdir dir="${supplier_bkp_rothman}\${monthYearDirectory}\temp"/>  				
+	  	<move todir="${supplier_bkp_rothman}\${monthYearDirectory}\temp">
+	    	<fileset dir="${supplier_reg_rothman}">
+		        <include name="*.csv"/>
+		      	<include name="*.txt"/>
+		      	<include name="*.xls"/>	    
+	      	</fileset>
+	    </move>  	
+	    <zip destfile="${supplier_zip_rothman}" 
+	    	 update="true"
+	    	 basedir="${supplier_bkp_rothman}\${monthYearDirectory}\temp"
+	    />
+		<delete dir="${supplier_bkp_rothman}\${monthYearDirectory}\temp"/> 			
+	    	
+	    <ftp action="get"
+	         server="ftp.shopila.com"
+	         userid="u37469345-mrothman"
+	         password="mrothmanprod"
+	      	 verbose="true">
+	        <fileset dir=".">
+	            <include name="Shopila.xls"/>
+	        </fileset>
+	    </ftp>
+	  	<move file="${basedir}\Shopila.xls" tofile="${supplier_reg_rothman}\supplier-${supplier_nm_rothman}-${DSTAMP}.xls"/>	
+	</target>
+	
+	<target name="process-tball" depends="init" description="Process Tball Supplier">
+	  	<echo message="Tball XLS..."/>
+
+	  	<property name="supplier_nm_tball" value="tball"/>
+	  	<property name="supplier_bkp_tball" value="${data-backup-dir}\${supplier_nm_tball}"/>	
+		<property name="supplier_reg_tball" value="${data-access-dir}\${supplier_nm_tball}"/>		
+	  	<property name="supplier_zip_tball" value="${supplier_bkp_tball}\${monthYearDirectory}\backup-${supplier_nm_tball}-csvs.zip"/>
+				
+		<mkdir dir="${supplier_bkp_tball}\${monthYearDirectory}"/>
+	  	<mkdir dir="${supplier_bkp_tball}\${monthYearDirectory}\temp"/>  				
+	  	<move todir="${supplier_bkp_tball}\${monthYearDirectory\temp">
+	    	<fileset dir="${supplier_reg_tball}">
+		        <include name="*.csv"/>
+		      	<include name="*.txt"/>
+		      	<include name="*.xls"/>	    
+	      	</fileset>
+	    </move>  	
+	    <zip destfile="${supplier_zip_tball}" 
+	    	 update="true"
+	    	 basedir="${supplier_bkp_tball}\${monthYearDirectory\temp"
+	    />
+		<delete dir="${supplier_bkp_tball}\${monthYearDirectory}\temp"/> 				    			
+		
+	  	<ftp action="get"
+	         server="ftp.shopila.com"
+	         userid="u37469345-1"
+	         password="tballprod"
+	  		 verbose="true">
+	        <fileset dir=".">
+	            <include name="THUNDERBALL-PRODUCT-LIST.XLS"/>
+	        </fileset>
+	    </ftp>
+	  	<move file="${basedir}\THUNDERBALL-PRODUCT-LIST.XLS" tofile="${supplier_reg_tball}\supplier-${supplier_nm_tball}-${DSTAMP}.xls"/>
+
+	<!-- 	<echo message="Tball Access..."/>
+	  	<get src="http://products.tball.com/sub/OUT/tballdesc.mdb" dest="${data-access-dir}\tball\supplier-tball.mdb"
+	  	  		verbose="true"
+	  	  	    usetimestamp="true"
+	  	  		username="home"
+	  	  		password="LpG24RiQ"
+	  	  	/>  	
+	-->
+	</target>
+	
+	<target name="process-techdata" depends="init" description="Process Techdata Supplier">
+		<echo message="Techdata CSV..."/>  	
+
+	  	<property name="supplier_nm_techdata" value="techdata"/>
+	  	<property name="supplier_bkp_techdata" value="${data-backup-dir}\${supplier_nm_techdata}"/>	
+		<property name="supplier_reg_techdata" value="${data-access-dir}\${supplier_nm_techdata}"/>		
+	  	<property name="supplier_zip_techdata" value="${supplier_bkp_techdata}\${monthYearDirectory}\backup-${supplier_nm_techdata}-csvs.zip"/>
+				
+		<mkdir dir="${supplier_bkp_techdata}\${monthYearDirectory}"/>
+	  	<mkdir dir="${supplier_bkp_techdata}\${monthYearDirectory}\temp"/>  				
+	  	<move todir="${supplier_bkp_techdata}\${monthYearDirectory\temp">
+	    	<fileset dir="${supplier_reg_techdata}">
+		      	<include name="*.txt"/> 
+	      	</fileset>
+	    </move>  	
+	    <zip destfile="${supplier_zip_techdata}" 
+	    	 update="true"
+	    	 basedir="${supplier_bkp_techdata}\${monthYearDirectory\temp"
+	    />
+		<delete dir="${supplier_bkp_techdata}\${monthYearDirectory}\temp"/> 
+		
+	  	<unzip src="${supplier_reg_techdata}/ProdList.ZIP" dest="${supplier_reg_techdata}"/>
+	  	<move file="${supplier_reg_techdata}/prodmast.txt" tofile="${supplier_reg}/supplier-${supplier_nm_techdata}-${DSTAMP}.txt"/>
+	  	<delete file="${supplier_reg_techdata}/ProdList.ZIP"/>	
+	
+	</target>
+ 
+	<target name="suppliers-data-download" depends="init,process-dandh, process-dbl, process-petra,process-rothman,process-tball,process-techdata,runTestCases" description="Downloads all the suppliers data.">
+  	
+		<echo message="Suppliers data downloaded to ${basedir}..."/>
+		<echo message="Each supplier has its own backups located at ${basedir}\SUPPLIER_NAME\backups"/>				
+
+	</target>
+	
+<!--	<target name="download-currency-rates" description="Download a list of currencies compared with US Dollar">
+
+	  	<get src="http://www.x-rates.com/cgi-bin/xexcel/USD_rates.xls" dest="${data-access-dir}\rates-${DSTAMP}.xls"
+	  		verbose="true"
+	  	    usetimestamp="true"
+	  		/>
+	
+	</target>
+	
+  <target name="download-amazon-posttask" description="Downloads all the pages for amazon lowest prices..." >
+
+  		<post to="https://secure.amazon.com/exec/panama/login/attempt/customer/seller-admin/no-customer-id/30/seller-admin/catalog-upload/catalog-upload-now/086-7825683-5911454">  	
+			<prop name="fmt" value="tab-delimited"/>  		
+			<prop name="enable-login-post" value=""/>
+			<prop name="login-preserved-query-string" value="fmt=tab-delimited"/>
+			<prop name="login_id" value="amazon@shopila.com"/>
+			<prop name="login_password" value="shopnow"/>
+			<prop name="login_password" value="shopnow"/>
+												
+  		</post>  	
+  		<post to="https://secure.amazon.com/exec/panama/seller-admin/catalog-upload/catalog-upload-now">
+  			<prop name="customer_id" value=""/>  			
+			<prop name="fmt" value="tab-delimited"/>  			  			
+  			<prop name="FileType" value="TabDelimited"/>  			
+  			<prop name="ListingProgram" value="Amazon MarketPlace and/or zShops"/>  			
+			<prop name="FileOperationType" value="Purge and Replace"/>  			
+  			<prop name="UploadFileName" value="P:\uploaded-files\2006\2006-09\amazon\REMOVE ALL ITEMS UPLOAD.txt"/>
+  			
+  		</post>
+  	
+  		<post to="https://www.amazon.com/gp/flex/sign-in/select.html/102-3297793-8829752?%5Fencoding=UTF8%26protocol%3Dhttps">
+		    <prop name="path" value="/gp/seller-account/inventory/list-inventory.html"/>
+	    	<prop name="useRedirectOnSuccess" value="1"/>
+	  		<prop name="query" value="sortBy=StartDateDesc&amp;itemsPerPage=350&amp;submit.x=8&amp;submit.y=9&amp;pageNumber=1&amp;showClosedListings=0"/>
+	  		<prop name="mode" value=""/>
+		  	<prop name="email" value="amazon@shopila.com"/>
+	 	  	<prop name="action" value="sign-in"/>
+		  	<prop name="password" value="shopnow"/>
+	  	  	
+	      verbose="true" />  	
+  		</post>
+-->
+	
+<!--      	<get src="https://www.amazon.com/gp/seller-account/inventory/list-inventory.html/102-3297793-8829752?sortBy=StartDateDesc&amp;itemsPerPage=500&amp;submit%2ex=8%26submit%2ey=9%26pageNumber=1%26showClosedListings=0" dest="v:/page1.html"
+      		verbose="true"
+      	    usetimestamp="true"		
+      		/>
+				
+    </target>
+-->
+	<target name="runTestCases" description="Run the Test Cases">
+		
+		<property name="src" value="./src" />
+		<property name="lib" value="./lib" />
+		<property name="classes" value="./bin" />
+		<property name="test.class.suite" value="com.shopila.tests.AllTests" />
+		
+		<path id="class.path">
+		  <pathelement location="${classes}" />
+		</path>
+		
+		<junit fork="false" printsummary="yes" haltonfailure="off">
+			
+			<classpath refid="class.path">
+			</classpath>
+			
+		    <formatter type="plain" usefile="false"/>
+			<test name="${test.class.suite}" haltonfailure="no" outfile="result" />			
+		</junit>
+		
+	</target>
+	
+	<target name="testing" depends="init">
+	  	<property name="supplier_nm_petra" value="petra"/>
+	  	<property name="supplier_bkp_petra" value="${data-backup-dir}\${supplier_nm_petra}"/>	
+		<property name="supplier_reg_petra" value="${data-access-dir}\${supplier_nm_petra}"/>		
+	  	<property name="supplier_zip_petra" value="${supplier_bkp_petra}\${monthYearDirectory}\backup-${supplier_nm_petra}-csvs.zip"/>
+		
+		<mkdir dir="${supplier_bkp_petra}\${monthYearDirectory}"/>
+	    <zip destfile="${supplier_zip_petra}" update="true">
+	    	<zipfileset dir="${supplier_reg_petra}" includes="*.csv" prefix="${DSTAMP}"/>
+	    </zip>
+	</target>
+
+</project>
+
