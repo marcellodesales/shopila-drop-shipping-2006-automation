@@ -1,0 +1,127 @@
+services:
+  create-gpg-key:
+    image: alpine/git
+    build: .
+    cap_add:
+      - SYS_TIME
+    working_dir: $PWD
+    volumes:
+      - $HOME:/root 
+      - $PWD:$PWD 
+    environment:
+      GNUPGHOME: /tmp/gpg-safe
+      GPG_KEY_GEN_FILE: /root/.ssh/container-2003-key.asc
+      ADD_DATE_TIME: "2003-12-28 22:00:30"
+    entrypoint: "sh -c"
+    command: 
+      - |
+        echo "🗓️ Set date to $${ADD_DATE_TIME}"
+        date -s "$${ADD_DATE_TIME}"
+
+        env | sort
+
+        echo "🚨 Set fail fast"
+        set -e
+ 
+        mkdir -p $${GNUPGHOME}
+        chmod 700 $${GNUPGHOME}
+       
+        echo "⛭ Creating the params for the key"
+        cat <<EOF > /tmp/gpg-gen-params
+        %no-protection
+        Key-Type: RSA
+        Key-Length: 4096
+        Subkey-Type: RSA
+        Subkey-Length: 4096
+        Name-Real: Marcello DeSales
+        Name-Email: marcello.desales@gmail.com
+        Expire-Date: 0
+        %commit
+        EOF
+
+        echo "------------------"
+        cat /tmp/gpg-gen-params
+        echo "------------------"
+
+        echo "✨ Generating gpg key from param /tmp/gpg-gen-params at $${GPG_KEY_GEN_FILE}"
+        gpg --batch --generate-key /tmp/gpg-gen-params 
+        echo "* Verify the list of GPG keys"
+        gpg --list-keys --keyid-format LONG
+        
+        echo "🔑 Selecting the key from the GPG"
+        NEW_KEY_ID=$(gpg --list-keys --with-colons | grep "^pub" | cut -d: -f5)
+        echo "* Public Key ID for git signing: $${NEW_KEY_ID} stored at $${GPG_KEY_GEN_FILE}.key"
+        gpg --armor --export-secret-keys $${NEW_KEY_ID} > $${GPG_KEY_GEN_FILE}
+        echo $${NEW_KEY_ID} > $${GPG_KEY_GEN_FILE}.key
+
+        echo "******* ATTENTION: Run gpg --import $${GPG_KEY_GEN_FILE} to verify the key locally"
+        echo "******* ATTENTION: Trust the key 'echo -e \"5\ny\n\" | gpg --batch --command-fd 0 --expert --edit-key $${NEW_KEY_ID} trust'"
+        echo "******* ATTENTION: Import this public key in Github to verify it remotely"
+        echo "------------------------------"
+        echo ""
+        gpg --armor --export $${NEW_KEY_ID}
+        echo ""
+        echo "------------------------------"
+        echo "******** RESET REPO?"
+        echo "1. Remove the current repo"
+        echo ""
+        echo "rm -rf .git && git init . && git checkout -b main"
+        echo ""
+        echo "2. Run the command below providing the params"
+        echo ""
+        echo "ADD_DATE_TIME=\"2003-12-28 22:00:30\" PATH_TO_ADD=lib/jakarta-oro-2.0.8.jar docker compose run --remove-orphans commit-past-file"
+
+  commit-past-file:
+    extends: create-gpg-key
+    environment:
+      GNUPGHOME: /tmp/gpg-safe
+      GPG_KEY_GEN_FILE: /root/.ssh/container-2003-key.asc
+      CONTAINER_GPG_SHIM: true
+    command: 
+      - |
+        echo "🔑 Selecting the key from the GPG"
+        export NEW_KEY_ID=$(cat $${GPG_KEY_GEN_FILE}.key)
+        echo "* Public Key ID for git signing: $${NEW_KEY_ID} stored at $${GPG_KEY_GEN_FILE}.key"
+
+        cp /root/.gitconfig /root/.gitconfig.bkp
+        export GIT_CONFIG_PARAMETERS="'gpg.program=/usr/local/bin/gpg-shim' 'commit.gpgsign=true' 'user.signingkey=$${NEW_KEY_ID}'"
+        echo "Will use the git commit sign in the past: $${GIT_CONFIG_PARAMETERS}"
+        env | sort
+
+        echo "🚨 Set fail fast"
+
+        cat <<EOF > /usr/local/bin/gpg-shim
+        #!/bin/sh
+        gpg --ignore-time-conflict --ignore-valid-from --pinentry-mode loopback "\$@"
+        EOF
+        chmod +x /usr/local/bin/gpg-shim
+        
+        echo "🔏 Setup GPG Keys for signing"
+        mkdir -p /tmp/gpg-safe
+        chmod 700 /tmp/gpg-safe
+        echo "* List GPG keys at $${GPG_KEY_GEN_FILE}"
+        gpg --show-keys $${GPG_KEY_GEN_FILE}
+        echo "* Import the keys"
+        gpg --import $${GPG_KEY_GEN_FILE}
+
+        echo "* Show gpg keys imported"
+        gpg --no-options --list-keys
+
+        git config --global gpg.program /usr/local/bin/gpg-shim
+
+        echo "🗓️ Set date to ${ADD_DATE_TIME}"
+        date -s '${ADD_DATE_TIME}'
+
+        echo "⛭ Starting git commit"
+        date
+        echo "📥 Adding path ${PATH_TO_ADD} to commit: git add ${PATH_TO_ADD}" 
+        git add ${PATH_TO_ADD}
+        git commit -m ":soap: Adding ${PATH_TO_ADD} at ${ADD_DATE_TIME}"
+        echo "🖊️ Git commit with the signed commit"
+        echo ""
+        git show --show-signature 
+        echo ""
+        echo "✅ The commit successfully done!"
+        echo ""
+        cp /root/.gitconfig.bkp /root/.gitconfig
+
